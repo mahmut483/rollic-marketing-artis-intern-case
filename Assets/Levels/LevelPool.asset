@@ -1,0 +1,390 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af4abb702265a4b85aabec99b66e0586, type: 3}
+  m_Name: LevelPool
+  m_EditorClassIdentifier: Assembly-CSharp::LevelPool
+  config: {fileID: 11400000, guid: b75e96abe970a43649def7a3cf829564, type: 2}
+  backdrop: {fileID: 21300000, guid: a50ab3abc692743c5949f52da00674c8, type: 3}
+  panelPrefab: {fileID: 9147301323094589191, guid: 810da6dba5fc6467682bfcb404f68060, type: 3}
+  screwPrefab: {fileID: 6392540338023116669, guid: 122b010d42ec64d848be785c3c2fa865, type: 3}
+  screwSocket: {fileID: 21300000, guid: 6db346a6246444b328f3a9aaf538e0e1, type: 3}
+  outOfMovesIcon: {fileID: 21300000, guid: cb9be86473dc44a7db3c388cc966b398, type: 3}
+  levels:
+  - name: Character
+    board: {fileID: 21300000, guid: d20136c53c7824f2e87df33a56475462, type: 3}
+    boardMaterial: {fileID: 0}
+    panels:
+    - name: Hat Upper Left
+      sprite: {fileID: 21300000, guid: 1d7d4069b57a6416faa07c7ed62528df, type: 3}
+      position: {x: -1.8466666, y: 4.286667}
+      screwOffsets:
+      - {x: -0.6733334, y: -0.0066666603}
+      - {x: 0.5266665, y: -0.0066666603}
+    - name: Hat Upper Right
+      sprite: {fileID: 21300000, guid: 9aa74aedc4c584af4ba87105fab4a831, type: 3}
+      position: {x: 0.87333316, y: 4.2766666}
+      screwOffsets:
+      - {x: -0.71333313, y: -0.03666687}
+      - {x: 0.3266669, y: 0.08333349}
+    - name: Hat Band Left
+      sprite: {fileID: 21300000, guid: a09778aa30c464129a715494697de1d2, type: 3}
+      position: {x: -2.0733335, y: 2.7066665}
+      screwOffsets:
+      - {x: -0.4266665, y: 0.25333357}
+      - {x: 0.73333347, y: -0.16666651}
+    - name: Hat Band Right
+      sprite: {fileID: 21300000, guid: 286b4c5c3927e4d8297930d126a4894b, type: 3}
+      position: {x: 0.8466669, y: 2.7166665}
+      screwOffsets:
+      - {x: -0.74666685, y: -0.1766665}
+      - {x: 0.5933332, y: 0.18333364}
+    - name: Hat Brim Left Outer
+      sprite: {fileID: 21300000, guid: 3f8774bab09d3419b80625dc8a0762de, type: 3}
+      position: {x: -3.5833333, y: 2.8366666}
+      screwOffsets:
+      - {x: -0.27666664, y: 0.22333336}
+      - {x: 0.42333317, y: -0.87666655}
+    - name: Hat Brim Left Lower
+      sprite: {fileID: 21300000, guid: 913c301ae85844907a02dc46f01e0e73, type: 3}
+      position: {x: -3.7166667, y: 1.1866668}
+      screwOffsets:
+      - {x: -0.12333325, y: 0.0000031627715}
+    - name: Hat Brim Right Inner
+      sprite: {fileID: 21300000, guid: d5f378c767f9c4af2adab9daa4809079, type: 3}
+      position: {x: 2.7133331, y: 3.0766666}
+      screwOffsets:
+      - {x: 0.32666683, y: 0.6833334}
+      - {x: -0.19333315, y: -1.1166666}
+    - name: Hat Brim Right Outer
+      sprite: {fileID: 21300000, guid: e9cee3ab20a4a4e5d9a75c36e29e42c0, type: 3}
+      position: {x: 3.1833332, y: 1.9066665}
+      screwOffsets:
+      - {x: 0.71666694, y: 0.61333346}
+      - {x: -0.32333326, y: -1.0866666}
+    - name: Forehead Left
+      sprite: {fileID: 21300000, guid: ef9586485f69845ac8fc4abbe765f54c, type: 3}
+      position: {x: -1.7966666, y: 1.3766669}
+      screwOffsets:
+      - {x: -0.0033333302, y: -0.1366669}
+    - name: Forehead Right
+      sprite: {fileID: 21300000, guid: 9e24a41daf09046bd93930c9f4342dae, type: 3}
+      position: {x: 0.69333315, y: 1.4166669}
+      screwOffsets:
+      - {x: 0.04666686, y: -0.19666684}
+    - name: Eye Left
+      sprite: {fileID: 21300000, guid: daf469fdda64c48f886d9966a0f0ad72, type: 3}
+      position: {x: -1.7966666, y: -0.23333313}
+      screwOffsets:
+      - {x: -0.30333328, y: -0.24666686}
+    - name: Eye Right
+      sprite: {fileID: 21300000, guid: 57e43bd0c1bf64342aa2d95fbd49919f, type: 3}
+      position: {x: 0.7333331, y: -0.38333312}
+      screwOffsets:
+      - {x: 0.02666688, y: -0.23666689}
+    - name: Nose
+      sprite: {fileID: 21300000, guid: b778e933d54c3431c9157e5bd27e26cf, type: 3}
+      position: {x: -0.99666655, y: -0.7666669}
+      screwOffsets:
+      - {x: 0.016666532, y: -0.053333104}
+    - name: Cheek Left
+      sprite: {fileID: 21300000, guid: c5e350860efab48c593ebe626a53feb3, type: 3}
+      position: {x: -1.3666666, y: -2.003333}
+      screwOffsets:
+      - {x: -0.0533334, y: -0.116666794}
+    - name: Cheek Right
+      sprite: {fileID: 21300000, guid: 112d03a4d91b54023b2f59e3c1df6000, type: 3}
+      position: {x: 1.0533332, y: -1.4133332}
+      screwOffsets:
+      - {x: -0.87333316, y: -0.28666678}
+      - {x: 0.56666684, y: -0.14666677}
+    - name: Lower Right
+      sprite: {fileID: 21300000, guid: cefd532d9953c4d6dabbc3748ded8ab6, type: 3}
+      position: {x: 1.1033331, y: -2.55}
+      screwOffsets:
+      - {x: -0.68333316, y: 0.22333}
+      - {x: 0.6566669, y: 0.029999971}
+    - name: Left Side Upper
+      sprite: {fileID: 21300000, guid: dd586dff1de384bf6955d497d174a060, type: 3}
+      position: {x: -2.78, y: -1.4033332}
+      screwOffsets:
+      - {x: -0.22667009, y: -0.32999676}
+    - name: Left Side Outer
+      sprite: {fileID: 21300000, guid: 7d5271d36ec4b42feaca9147874bfddc, type: 3}
+      position: {x: -3.74, y: -2.3633332}
+      screwOffsets:
+      - {x: -0.07999992, y: -0.2166667}
+    - name: Left Side Lower
+      sprite: {fileID: 21300000, guid: 6fb587363372f457db07f5b528d926bc, type: 3}
+      position: {x: -2.9466667, y: -2.493333}
+      screwOffsets:
+      - {x: -0.100003265, y: -0.006666824}
+    - name: Right Side
+      sprite: {fileID: 21300000, guid: 230e111554d3c422aabafdd7d3f9cda3, type: 3}
+      position: {x: 2.8166668, y: -2.3}
+      screwOffsets:
+      - {x: 0.18333316, y: -0.120000124}
+    - name: Lower Left
+      sprite: {fileID: 21300000, guid: d0bfa19f4e4f34183918c5dd43ed100c, type: 3}
+      position: {x: -1.42, y: -3.48}
+      screwOffsets:
+      - {x: 0, y: -0.18000007}
+    - name: Tail
+      sprite: {fileID: 21300000, guid: 767017ad54b06491fb019945e3f3854d, type: 3}
+      position: {x: 0.16, y: -4.1133337}
+      screwOffsets:
+      - {x: -0.059999995, y: 0.09333372}
+    parkingSockets:
+    - {x: -1.84, y: 0.28}
+    - {x: 0.74, y: 0.28}
+    zoom: 1
+  - name: Poop
+    board: {fileID: 21300000, guid: c50b0361eced0494fb68990caa683f9b, type: 3}
+    boardMaterial: {fileID: 0}
+    panels:
+    - name: Curl
+      sprite: {fileID: 21300000, guid: 53a8b8eb9e92a4e19a6545c784c7d70e, type: 3}
+      position: {x: 0.31, y: 3.2833333}
+      screwOffsets:
+      - {x: 0.87, y: -0.3633333}
+    - name: Upper Left
+      sprite: {fileID: 21300000, guid: ac48a73e66f0548e9abc0cd87f565523, type: 3}
+      position: {x: -1.66, y: 1.44}
+      screwOffsets:
+      - {x: -0.34, y: -0.04}
+      - {x: 0.36, y: -0.26}
+    - name: Upper Middle
+      sprite: {fileID: 21300000, guid: b2d0cdadf058f4311aa6b018d00f0279, type: 3}
+      position: {x: 0.34, y: 1.14}
+      screwOffsets:
+      - {x: 0.02, y: 0.04}
+    - name: Upper Right
+      sprite: {fileID: 21300000, guid: ba45673f24d0d4353beb79e41abd6bd2, type: 3}
+      position: {x: 2.1766667, y: 1.2333333}
+      screwOffsets:
+      - {x: -0.0366667, y: -0.0533333}
+    - name: Middle Left
+      sprite: {fileID: 21300000, guid: c391c2d066efc4c139242589c37c68fc, type: 3}
+      position: {x: -2.705, y: -0.3333333}
+      screwOffsets:
+      - {x: -0.135, y: -0.0466667}
+    - name: Center Bridge
+      sprite: {fileID: 21300000, guid: 2a980a4eff8404187adacb566a629086, type: 3}
+      position: {x: -0.5266667, y: -0.6883333}
+      screwOffsets:
+      - {x: -0.8333333, y: -0.0516667}
+      - {x: 0.7866667, y: -0.1116667}
+    - name: Middle Right
+      sprite: {fileID: 21300000, guid: b5df9ce6d524442b883a8e376bacedd6, type: 3}
+      position: {x: 2.5366666, y: -0.3766667}
+      screwOffsets:
+      - {x: -0.5366667, y: 0.0766667}
+      - {x: 0.5833333, y: -0.1433333}
+    - name: Lower Left
+      sprite: {fileID: 21300000, guid: af75d961697734f76bfdad7992dc4d67, type: 3}
+      position: {x: -3.1066668, y: -2.7233334}
+      screwOffsets:
+      - {x: -0.3133333, y: 0.2833333}
+      - {x: 0.1466667, y: -0.7366667}
+    - name: Lower Center
+      sprite: {fileID: 21300000, guid: 042405824548843209b417d1a41caeff, type: 3}
+      position: {x: -0.3666667, y: -3.0583334}
+      screwOffsets:
+      - {x: -0.8733333, y: 0.2983333}
+      - {x: 0.8866667, y: 0.2383333}
+    - name: Lower Right
+      sprite: {fileID: 21300000, guid: 7612599b370104699afccdfd201890e4, type: 3}
+      position: {x: 2.775, y: -2.7333333}
+      screwOffsets:
+      - {x: -0.435, y: 0.3333333}
+      - {x: 0.545, y: -0.5666667}
+    parkingSockets:
+    - {x: -0.8, y: 0.18}
+    - {x: -0.45, y: 0.25}
+    zoom: 1
+  - name: Trump
+    board: {fileID: 21300000, guid: 11268c8d338f841e39768ad9ccd37bbe, type: 3}
+    boardMaterial: {fileID: 2100000, guid: d7bd72d0f6ac446ffa8b5eb5b79a355e, type: 2}
+    panels:
+    - name: Plate_00
+      sprite: {fileID: 21300000, guid: 3f06d1402658f4b7e97e4400fb84f4e9, type: 3}
+      position: {x: -0.38534, y: -3.86178}
+      screwOffsets:
+      - {x: 0.012565, y: -0.418848}
+    - name: Plate_01
+      sprite: {fileID: 21300000, guid: 41d8d11b740b446f39efb2756c314a08, type: 3}
+      position: {x: 1.729843, y: -3.597906}
+      screwOffsets:
+      - {x: -0.293194, y: 0.280628}
+    - name: Plate_02
+      sprite: {fileID: 21300000, guid: c8b00aa50fa0549d68ea365dd66cd929, type: 3}
+      position: {x: -2.299476, y: -3.543456}
+      screwOffsets:
+      - {x: 0.259686, y: 0.27644}
+    - name: Plate_03
+      sprite: {fileID: 21300000, guid: fb40e672128104b58874d2cd84ac0e2a, type: 3}
+      position: {x: 1.218848, y: -1.574869}
+      screwOffsets:
+      - {x: -0.393717, y: 0.041885}
+    - name: Plate_04
+      sprite: {fileID: 21300000, guid: cdbad494cc73f48edaa52189b7161fb4, type: 3}
+      position: {x: -1.604188, y: -1.570681}
+      screwOffsets:
+      - {x: 0.402094, y: -0.004189}
+    - name: Plate_05
+      sprite: {fileID: 21300000, guid: a0a58410fd2f4426daa049808ba43728, type: 3}
+      position: {x: 3.082722, y: -1.365445}
+      screwOffsets:
+      - {x: 0.037696, y: 0.159162}
+    - name: Plate_06
+      sprite: {fileID: 21300000, guid: c5e860bdb4fa948f98f6fb7b14dab032, type: 3}
+      position: {x: -3.472251, y: -1.357068}
+      screwOffsets:
+      - {x: -0.050262, y: 0.167539}
+    - name: Plate_07
+      sprite: {fileID: 21300000, guid: 923d1aeacb5c1402cbc67309832a9b8e, type: 3}
+      position: {x: -1.457592, y: 0.460733}
+      screwOffsets:
+      - {x: 0.774869, y: 0.301571}
+      - {x: -0.934031, y: -0.569634}
+    - name: Plate_08
+      sprite: {fileID: 21300000, guid: 288dc4eb53d094d3589a40e4adc1c63e, type: 3}
+      position: {x: 1.218848, y: 0.356021}
+      screwOffsets:
+      - {x: 0.008377, y: -0.029319}
+    - name: Plate_09
+      sprite: {fileID: 21300000, guid: bacc0987e9a0b4d4f9c0a033ac6b2ded, type: 3}
+      position: {x: -3.426178, y: 0.506806}
+      screwOffsets:
+      - {x: -0.087958, y: -0.448167}
+    - name: Plate_10
+      sprite: {fileID: 21300000, guid: 92511d404d33e475789169f5da202766, type: 3}
+      position: {x: 3.057592, y: 0.402094}
+      screwOffsets:
+      - {x: 0.046073, y: 0.343455}
+    - name: Plate_11
+      sprite: {fileID: 21300000, guid: d93637d74092844c2a45de9e46fc0cc7, type: 3}
+      position: {x: -1.348691, y: 1.943456}
+      screwOffsets:
+      - {x: 1.788482, y: -0.175916}
+      - {x: -1.746597, y: -0.008377}
+    - name: Plate_12
+      sprite: {fileID: 21300000, guid: 615363aeedb694a6985eda4c9a688ead, type: 3}
+      position: {x: 0.259686, y: 2.479581}
+      screwOffsets:
+      - {x: -2.090052, y: 0.552879}
+      - {x: 3.489005, y: 0.100523}
+    - name: Plate_13
+      sprite: {fileID: 21300000, guid: e8d4d08baf1e042b0873dc04ad0a22f2, type: 3}
+      position: {x: 1.842932, y: 3.824084}
+      screwOffsets:
+      - {x: -1.18534, y: -0.087958}
+    - name: Plate_14
+      sprite: {fileID: 21300000, guid: 67087200ddcfb432988f560305a6ef8a, type: 3}
+      position: {x: -1.361257, y: 4.087958}
+      screwOffsets:
+      - {x: 0.519372, y: 0.134031}
+    parkingSockets:
+    - {x: -0.385, y: -0.594}
+    - {x: 0.031, y: -0.594}
+    zoom: 1
+  - name: Muscle
+    board: {fileID: 21300000, guid: e7944511e8d0849f9b7f164b68e6a1fc, type: 3}
+    boardMaterial: {fileID: 0}
+    panels:
+    - name: Trap Left
+      sprite: {fileID: 21300000, guid: a7b5b5f7b5d494093b879f0a63218234, type: 3}
+      position: {x: -1.0317, y: 2.1183}
+      screwOffsets:
+      - {x: 0.2141, y: -0.0211}
+    - name: Neck Base
+      sprite: {fileID: 21300000, guid: 8dc4b2e956a044c5d8e693396cb4e8f3, type: 3}
+      position: {x: -0.065, y: 2.3083}
+      screwOffsets:
+      - {x: 0.0189, y: -0.0568}
+    - name: Trap Right
+      sprite: {fileID: 21300000, guid: f4bebf85405c641b5a1873f31423ade5, type: 3}
+      position: {x: 1.005, y: 2.35}
+      screwOffsets:
+      - {x: -0.0637, y: -0.2836}
+    - name: Shoulder Left
+      sprite: {fileID: 21300000, guid: 903d71de191da4aa299d434ddc20bbd4, type: 3}
+      position: {x: -1.86, y: 1.41}
+      screwOffsets:
+      - {x: -0.161, y: -0.0225}
+    - name: Shoulder Right
+      sprite: {fileID: 21300000, guid: 86da3cafbd57946d78a079061b381dc2, type: 3}
+      position: {x: 1.9067, y: 1.515}
+      screwOffsets:
+      - {x: 0.1147, y: -0.0658}
+    - name: Chest Left
+      sprite: {fileID: 21300000, guid: b27bd69e88479483eb67f94ec733c761, type: 3}
+      position: {x: -1.05, y: 1.065}
+      screwOffsets:
+      - {x: -0.0452, y: -0.094}
+    - name: Chest Right
+      sprite: {fileID: 21300000, guid: 75a941dbac05a46f7b979910f6f9d545, type: 3}
+      position: {x: 0.36, y: 1.07}
+      screwOffsets:
+      - {x: 0.0105, y: -0.0373}
+    - name: Biceps Left
+      sprite: {fileID: 21300000, guid: 096850c174ab1433b8e6c8d6cd67a0c8, type: 3}
+      position: {x: -2.09, y: 0.435}
+      screwOffsets:
+      - {x: 0.0382, y: -0.004}
+    - name: Biceps Right
+      sprite: {fileID: 21300000, guid: 6826723aaab6d486da2d02ca477ba93d, type: 3}
+      position: {x: 2.115, y: 0.4933}
+      screwOffsets:
+      - {x: -0.14, y: -0.0007}
+    - name: Forearm Left
+      sprite: {fileID: 21300000, guid: 23dd5eb5f71b04f6f90f75410434a812, type: 3}
+      position: {x: -2.4817, y: -0.8817}
+      screwOffsets:
+      - {x: -0.0793, y: -0.0297}
+    - name: Forearm Right
+      sprite: {fileID: 21300000, guid: c6855b848b49d4912bd83d384a34e717, type: 3}
+      position: {x: 2.52, y: -0.8067}
+      screwOffsets:
+      - {x: 0.1339, y: 0.0342}
+    - name: Fist Left
+      sprite: {fileID: 21300000, guid: a30e6bdc658e74b2a9359f392a02cefb, type: 3}
+      position: {x: -2.7733, y: -2.41}
+      screwOffsets:
+      - {x: -0.0653, y: -0.0133}
+    - name: Fist Right
+      sprite: {fileID: 21300000, guid: 79b91d79058d84efd8e2d8897033c25a, type: 3}
+      position: {x: 2.6233, y: -2.43}
+      screwOffsets:
+      - {x: -0.0003, y: -0.0242}
+    - name: Abs Left
+      sprite: {fileID: 21300000, guid: 3251784db5693450d9223b1091b1aec4, type: 3}
+      position: {x: -0.935, y: -0.7167}
+      screwOffsets:
+      - {x: -0.0831, y: 0.0985}
+    - name: Abs Right
+      sprite: {fileID: 21300000, guid: f4e59a1a19dc5416eba87994d4099a74, type: 3}
+      position: {x: 0.405, y: -0.6617}
+      screwOffsets:
+      - {x: -0.1888, y: 0.2595}
+    - name: Leg Left
+      sprite: {fileID: 21300000, guid: c85f23af1ea6a49f2bc6eaec9e3ac3c6, type: 3}
+      position: {x: -0.8, y: -2.5533}
+      screwOffsets:
+      - {x: -0.0175, y: 0.3151}
+    - name: Leg Right
+      sprite: {fileID: 21300000, guid: 9d8488aa8bba144b1b3a23c49da06f75, type: 3}
+      position: {x: 0.53, y: -2.3883}
+      screwOffsets:
+      - {x: 0.041, y: 0.2736}
+    parkingSockets:
+    - {x: -0.4472, y: 3.2852}
+    zoom: 1.4

@@ -1,68 +1,61 @@
 using UnityEngine;
 
-
 [RequireComponent(typeof(AudioSource))]
 public class InputDetector : MonoBehaviour
 {
     private Camera mainCamera;
-
-
+    private LevelLoader levelLoader;
     private AudioSource audioSource;
+    private AudioClip screwPickup;
+    private AudioClip screwSeat;
+    private AudioClip panelImpact;
+    private AudioClip panelDrop;
+    private AudioClip panelContact;
+    private float lastPanelImpactTime = float.NegativeInfinity;
 
     private void Start()
     {
         mainCamera = Camera.main;
+        levelLoader = FindAnyObjectByType<LevelLoader>();
         audioSource = GetComponent<AudioSource>();
+        screwPickup = Resources.Load<AudioClip>("ScrewSfx/ScrewPickup");
+        screwSeat = Resources.Load<AudioClip>("ScrewSfx/ScrewSeat");
+        panelImpact = Resources.Load<AudioClip>("ScrewSfx/PanelImpact");
+        panelDrop = Resources.Load<AudioClip>("ScrewSfx/PanelDrop"); // the second-to-last ding of drop.mp3
+        panelContact = Resources.Load<AudioClip>("ScrewSfx/PanelContact"); // contact.mp3 without its lead-in silence
+
+        var hand = Resources.Load<GameObject>("Marketing/MarketingHandCanvas");
+        if (hand != null)
+            Instantiate(hand);
     }
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            DetectScrew(Input.mousePosition);
-        }
+        if (levelLoader != null && !levelLoader.IsInputBlocked && Input.GetMouseButtonDown(0))
+            levelLoader.Puzzle?.Click(mainCamera.ScreenToWorldPoint(Input.mousePosition));
     }
 
-    private void DetectScrew(Vector2 screenPosition)
+    internal void PlayLiftSound() => PlaySound(screwPickup);
+
+    internal void PlaySeatSound() => PlaySound(screwSeat);
+
+    internal void PlayPanelDrop() => PlaySound(panelDrop);
+
+    /// <summary>A loose panel hit something: contact.mp3 against another panel, the knock against a screw.</summary>
+    internal void PlayPanelImpact(float speed, bool hitPanel)
     {
-        Vector2 rayOrigin = mainCamera.ScreenToWorldPoint(screenPosition);
-        RaycastHit2D[] hits = new RaycastHit2D[10];
+        AudioClip clip = hitPanel ? panelContact : panelImpact;
+        if (clip == null || speed < 0.25f || Time.time - lastPanelImpactTime < 0.12f)
+            return;
 
-        int hitCount = Physics2D.RaycastNonAlloc(rayOrigin, Vector2.zero, hits);
-
-        if (hitCount > 0)
-        {
-            GameObject highestLayerObject = null;
-            int highestLayer = -1; 
-
-            foreach (var hit in hits)
-            {
-                if (hit.collider != null)
-                {
-                    GameObject clickedObject = hit.collider.gameObject;
-                    int objectLayer = clickedObject.layer;
-
-                    if (objectLayer > highestLayer)
-                    {
-                        highestLayer = objectLayer;
-                        highestLayerObject = clickedObject;
-                    }
-                }
-            }
-
-            if (highestLayerObject != null && highestLayerObject.TryGetComponent(out ScrewBody screw))
-            {
-                HandleScrewClick(screw);
-                return;
-            }
-        }
-
+        lastPanelImpactTime = Time.time;
+        float volume = Mathf.Lerp(0.3f, 1f, Mathf.InverseLerp(0.25f, 3f, speed));
+        audioSource.PlayOneShot(clip, volume);
     }
 
-    private void HandleScrewClick(ScrewBody screw)
+    private void PlaySound(AudioClip clip)
     {
-        screw.Unscrew();
-        if (Settings.Instance.unscrewSFX != null)
-            audioSource.PlayOneShot(Settings.Instance.unscrewSFX);
+        if (clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

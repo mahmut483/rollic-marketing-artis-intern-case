@@ -1,8 +1,6 @@
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
-[ExecuteAlways]
+/// <summary>Puts a panel or screw, and its children, on a physics layer and a sorting order, and tints its sprites.</summary>
 public class LayerSelect : MonoBehaviour
 {
     [Header("Layer Order")]
@@ -11,50 +9,23 @@ public class LayerSelect : MonoBehaviour
     [Header("Colors")]
     public Color currentColor = Color.green;
 
-    private List<SpriteRenderer> allSprites = new List<SpriteRenderer>();
-    private Layers previousLayer;
-    private Color previousColor;
+    private void Start() => Apply();
 
-    private void Start()
-    {
-        SetLayerOrderAndColor();
-        previousLayer = layer;
-        previousColor = currentColor;
-    }
+    // Applied again whenever the layer or color changes in the inspector.
+    private void OnValidate() => Apply();
 
-    private void Update()
+    private void Apply()
     {
-        if (layer != previousLayer || currentColor != previousColor)
+        int order = (int)layer * 10 + (CompareTag("Screw") ? 1 : 0);
+        foreach (var sprite in GetComponentsInChildren<SpriteRenderer>())
         {
-            SetLayerOrderAndColor();
-            previousLayer = layer;
-            previousColor = currentColor;
-        }
-    }
-
-    private void SetLayerOrderAndColor()
-    {
-        if (allSprites.Count == 0)
-            allSprites = GetComponentsInChildren<SpriteRenderer>().ToList();
-
-        foreach (var sprite in allSprites)
-        {
-            if (transform.CompareTag("Screw"))
-            {
-                sprite.sortingOrder = (int)layer * 10 + 1;
-            }
-            else
-            {
-                sprite.sortingOrder = (int)layer * 10;
-            }
+            sprite.sortingOrder = order;
             sprite.color = currentColor;
         }
 
-        transform.gameObject.layer = (int)layer + 10;
+        gameObject.layer = (int)layer + 10;
         foreach (Transform child in transform)
-        {
             child.gameObject.layer = (int)layer + 10;
-        }
     }
 }
 

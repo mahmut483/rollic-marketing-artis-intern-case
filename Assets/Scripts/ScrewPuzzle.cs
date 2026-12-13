@@ -43,6 +43,13 @@ internal sealed class ScrewPuzzle
     private bool screwInTransit;
     private float nextFallbackTime;
 
+    /// <summary>A screw was picked up: the mounted panel it pins (null if it pins none) and that panel's pins, this one included.</summary>
+    internal event Action<Panel, int> ScrewLifted;
+    /// <summary>The player sent a lifted screw to another hole: from where, to where.</summary>
+    internal event Action<Vector2, Vector2> MoveCommitted;
+    internal event Action<Panel> PanelRemoved;
+    internal IReadOnlyList<Panel> Panels => panels;
+
     public ScrewPuzzle(Sprite socketSprite, Action playLiftSound = null, Action playSeatSound = null)
     {
         this.socketSprite = socketSprite;
@@ -53,7 +60,11 @@ internal sealed class ScrewPuzzle
     public void AddPanel(Panel panel)
     {
         panels.Add(panel);
-        panel.Removed += removed => panels.Remove(removed);
+        panel.Removed += removed =>
+        {
+            panels.Remove(removed);
+            PanelRemoved?.Invoke(removed);
+        };
     }
 
     public void AddSocket(Transform parent, Vector2 position, Panel panel = null, ScrewBody screw = null)
@@ -80,13 +91,25 @@ internal sealed class ScrewPuzzle
 
             origin = socket;
             playLiftSound?.Invoke();
+            HighlightDestinations();
+            Panel held = socket.Pinned ? socket.Panel : null;
+            ScrewLifted?.Invoke(held, held != null ? PinsLeft(held) : 0);
+            return true;
         }
         else if (socket != null && socket != target && CanSeat(socket))
         {
-            if (socket != origin)
+            Socket from = origin;
+            bool moved = socket != origin;
+            if (moved)
                 Unpin(origin);
 
             MoveTo(socket);
+            if (moved)
+            {
+                HighlightDestinations();
+                MoveCommitted?.Invoke(from.Renderer.transform.position, socket.Renderer.transform.position);
+                return true;
+            }
         }
         else
         {
@@ -119,6 +142,96 @@ internal sealed class ScrewPuzzle
 
         return sockets.Exists(socket => socket.Screw != null) &&
                sockets.Exists(socket => socket.Screw == null && !IsCovered(socket));
+    }
+
+    /// <summary>A screw is on its way somewhere, or waiting above a hole: no tap would do anything now.</summary>
+    internal bool IsBusy => screwInTransit || target != null;
+
+    internal bool HoldingScrew(out Vector2 from)
+    {
+        from = origin != null ? (Vector2)origin.Renderer.transform.position : default;
+        return origin != null;
+    }
+
+    internal bool HasScrewAt(Vector2 position) => FindSocket(position)?.Screw != null;
+
+    /// <summary>Whether the hole at this position would take a screw now (the lifted one, if any).</summary>
+    internal bool IsFreeHole(Vector2 position)
+    {
+        Socket socket = FindSocket(position);
+        if (socket == null || socket.Screw != null)
+            return false;
+        return origin != null ? CanSeat(socket) : !IsCovered(socket);
+    }
+
+    /// <summary>
+    /// Where a hint should tap next, when no move is scripted. Loose plates rest on the plates under them,
+    /// so the board clears from the bottom: with no screw in hand, an open screw of the lowest plate, the one
+    /// closest to falling first. With one: a free hole no loose plate lies on, a board hole before a plate's
+    /// own (which would pin that plate again).
+    /// </summary>
+    internal bool TryGetHint(out Vector2 position)
+    {
+        position = default;
+        if (IsBusy)
+            return false;
+
+        Socket best = null;
+        float bestScore = float.MaxValue;
+        foreach (var socket in sockets)
+        {
+            float score;
+            if (origin == null)
+            {
+                if (socket.Screw == null || !socket.Pinned || IsCovered(socket))
+                    continue;
+                score = socket.Panel.Collider.bounds.min.y + 0.5f * PinsLeft(socket.Panel);
+            }
+            else
+            {
+                if (socket.Screw != null || socket == origin || !CanSeat(socket))
+                    continue;
+                score = socket.Panel != null && socket.Panel.IsMounted ? 1f : 0f;
+                if (UnderLoosePanel(socket))
+                    score += 2f;
+            }
+
+            if (score < bestScore)
+            {
+                bestScore = score;
+                best = socket;
+            }
+        }
+
+        if (best == null)
+            return false;
+        position = best.Renderer.transform.position;
+        return true;
+    }
+
+    // A screw set in a hole a loose plate lies on, even through the plate's own hole, holds that plate up.
+    private bool UnderLoosePanel(Socket socket)
+    {
+        var filter = new ContactFilter2D { useTriggers = false };
+        Physics2D.OverlapCircle(socket.Renderer.transform.position, socket.Renderer.bounds.extents.x, filter, hits);
+        foreach (var hit in hits)
+        {
+            Panel panel = panels.Find(candidate => candidate.Collider == hit);
+            if (panel != null && !panel.IsMounted)
+                return true;
+        }
+        return false;
+    }
+
+    private int PinsLeft(Panel panel)
+    {
+        int count = 0;
+        foreach (var socket in sockets)
+        {
+            if (socket.Panel == panel && socket.Pinned)
+                count++;
+        }
+        return count;
     }
 
     /// <summary>Per frame: seats a waiting screw once its hole is clear and refreshes the hints.</summary>

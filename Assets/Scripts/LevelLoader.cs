@@ -1,3 +1,4 @@
+using System;
 using ScrewJam.Marketing;
 using UnityEngine;
 
@@ -28,7 +29,17 @@ public sealed class LevelLoader : MonoBehaviour
     internal ScrewPuzzle Puzzle { get; private set; }
     internal int ActiveLevel => activeLevel;
     internal bool IsMenuOpen => levelMenu != null && levelMenu.IsOpen;
-    internal bool IsInputBlocked => IsMenuOpen || outcome != Outcome.Playing;
+    internal bool IsInputBlocked => IsMenuOpen || InputLocked || outcome != Outcome.Playing;
+
+    /// <summary>Set by a playable: no level menu or level skipping, no result popups, no hand cursor.</summary>
+    internal bool PlayableMode { get; set; }
+    /// <summary>Stops board clicks, e.g. under a playable's end card.</summary>
+    internal bool InputLocked { get; set; }
+    internal int StartingLevel { get => startingLevel; set => startingLevel = value; }
+    /// <summary>Raised after every load, a restart included; Puzzle is the new board.</summary>
+    internal event Action LevelLoaded;
+    /// <summary>The level ended: true when every plate fell, false when no move is left.</summary>
+    internal event Action<bool> Finished;
 
     private void Start()
     {
@@ -60,7 +71,12 @@ public sealed class LevelLoader : MonoBehaviour
             UpdateOutcome();
         }
 
-        if (Input.GetKeyDown(KeyCode.L))
+        if (PlayableMode)
+        {
+            if (Input.GetKeyDown(KeyCode.R))
+                LoadLevel(activeLevel);
+        }
+        else if (Input.GetKeyDown(KeyCode.L))
         {
             if (levelMenu.IsOpen)
                 levelMenu.Close();
@@ -86,20 +102,25 @@ public sealed class LevelLoader : MonoBehaviour
             if (outcomeTimer >= winPause)
             {
                 outcome = Outcome.Won;
-                if (Config == null || Config.showWinPopup)
+                Finished?.Invoke(true);
+                if (!PlayableMode && (Config == null || Config.showWinPopup))
                     results.ShowWin(activeLevel + 1);
             }
             return;
         }
 
         // With the lose popup off, being stuck changes nothing: the game just goes on.
-        if (Puzzle.IsSettled && !Puzzle.HasMoves() && (Config == null || Config.showLosePopup))
+        // A playable always hears about it; it shows its own end card.
+        bool reportStuck = PlayableMode || Config == null || Config.showLosePopup;
+        if (Puzzle.IsSettled && !Puzzle.HasMoves() && reportStuck)
         {
             outcomeTimer += Time.deltaTime;
             if (outcomeTimer >= stuckDelay)
             {
                 outcome = Outcome.Lost;
-                results.ShowLose();
+                Finished?.Invoke(false);
+                if (!PlayableMode)
+                    results.ShowLose();
             }
         }
         else
@@ -174,6 +195,7 @@ public sealed class LevelLoader : MonoBehaviour
         outcome = Outcome.Playing;
         outcomeTimer = 0f;
         results?.Hide();
+        LevelLoaded?.Invoke();
         return true;
     }
 
@@ -194,7 +216,8 @@ public sealed class LevelLoader : MonoBehaviour
         foreach (var screw in levelRoot.GetComponentsInChildren<Screw>(true))
         foreach (var sprite in screw.GetComponentsInChildren<SpriteRenderer>(true))
             ScrewTint.Apply(sprite, Config.screwColor);
-        MarketingHandView.Shown = Config.showMarketingHand;
+        // A playable runs on a touch screen: its hint hand replaces the cursor (H still shows it).
+        MarketingHandView.Shown = Config.showMarketingHand && !PlayableMode;
     }
 
     private void LateUpdate()
